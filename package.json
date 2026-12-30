@@ -16,9 +16,9 @@
         "lint:report": "eslint src --config eslint.config.js -f json -o report.json",
         "lint:fix": "eslint src --fix",
         "lint:types": "tsc --noEmit --project tsconfig.json --skipLibCheck",
-        "generate:types": "rm -rf types && tsc --skipLibCheck --declaration --allowJs --emitDeclarationOnly --outDir types src/validator.js",
+        "generate:types": "rm -rf types && tsc --ignoreConfig --strict false --module nodenext --skipLibCheck --declaration --allowJs --emitDeclarationOnly --outDir types src/validator.js",
         "test": "node --test --experimental-test-coverage --test-reporter=spec --test-reporter=lcov --test-reporter-destination=stdout --test-reporter-destination=./coverage/lcov.info",
-        "cpd": "node_modules/jscpd/bin/jscpd src",
+        "cpd": "jscpd src",
         "vulnerabilities": "npm audit --production"
     },
     "repository": {
@@ -35,13 +35,12 @@
     },
     "homepage": "https://github.com/trojs/validator#readme",
     "devDependencies": {
-        "@trojs/lint": "^0.4.0",
+        "@trojs/lint": "^0.5.0",
         "@types/node": "^26.0.0",
-        "deno": "^2.4.4",
         "eslint": "^10.0.0",
         "globals": "^17.0.0",
-        "jscpd": "^4.0.5",
-        "typescript": "^5.9.3"
+        "jscpd": "^5.0.0",
+        "typescript": "^6.0.0"
     },
     "engines": {
         "node": ">= 20"

@@ -85,8 +85,7 @@ class Validator {
         !this.filterItems(fieldNameRaw, fieldType, item)
     )
     return Object.entries(this.schema).every(([fieldNameRaw, fieldType]) =>
-      this.filterItems(fieldNameRaw, fieldType, item)
-    )
+      this.filterItems(fieldNameRaw, fieldType, item))
   }
 
   /**
