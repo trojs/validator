@@ -80,12 +80,13 @@ class Validator {
    * @returns {boolean}
    */
   validateItem (item) {
+    const values = /** @type {Item} */ (item)
     this.errors = Object.entries(this.schema).filter(
       ([fieldNameRaw, fieldType]) =>
-        !this.filterItems(fieldNameRaw, fieldType, item)
+        !this.filterItems(fieldNameRaw, fieldType, values)
     )
     return Object.entries(this.schema).every(([fieldNameRaw, fieldType]) =>
-      this.filterItems(fieldNameRaw, fieldType, item))
+      this.filterItems(fieldNameRaw, fieldType, values))
   }
 
   /**
@@ -176,7 +177,8 @@ class Validator {
    * @returns {boolean}
    */
   validateArray (value, fieldType) {
-    return value.every((item) => this.validateObject(item, fieldType))
+    return value.every((item) =>
+      this.validateObject(/** @type {object} */ (item), /** @type {object} */ (fieldType)))
   }
 
   /**
@@ -186,7 +188,7 @@ class Validator {
    * @returns {boolean}
    */
   validateObject (value, fieldType) {
-    const validator = new Validator(fieldType)
+    const validator = new Validator(/** @type {Schema} */ (fieldType))
     return validator.validate(value)
   }
 }
